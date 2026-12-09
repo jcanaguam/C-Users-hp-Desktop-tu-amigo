@@ -1,0 +1,19 @@
+{
+  "name": "tu-amigo-inventarios",
+  "version": "1.0.0",
+  "description": "Prototipo de sistema web de inventarios para la tienda de electrónicos Tu Amigo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "sqlite3": "^5.1.7"
+  }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu Amigo · Administración</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="login-view" class="login-wrap hidden">
+    <form id="login-form" class="card login-card" autocomplete="on">
+      <div class="brand big">Tu Amigo</div>
+      <p class="muted">Sistema de inventarios · Tienda de electrónicos</p>
+      <label>Usuario<input id="login-user" name="username" required autofocus></label>
+      <label>Contraseña<input id="login-pass" name="password" type="password" required></label>
+      <p id="login-error" class="msg error hidden"></p>
+      <button class="btn primary" type="submit">Ingresar</button>
+    </form>
+  </section>
+
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="brand">Tu Amigo</div>
+      <nav>
+        <button class="tab active" data-tab="dashboard">Tablero</button>
+        <button class="tab" data-tab="products">Productos</button>
+        <button class="tab" data-tab="movements">Movimientos</button>
+      </nav>
+      <div class="user"><span id="user-name"></span><a class="btn small" href="/">Ver tienda</a><button id="logout-btn" class="btn small">Salir</button></div>
+    </header>
+
+    <main>
+      <div id="toast" class="toast hidden"></div>
+
+      <section id="tab-dashboard" class="panel">
+        <div class="kpis">
+          <div class="card kpi"><span>Productos registrados</span><strong id="kpi-products">0</strong></div>
+          <div class="card kpi"><span>Unidades en stock</span><strong id="kpi-units">0</strong></div>
+          <div class="card kpi"><span>Valorización total</span><strong id="kpi-value">Bs 0.00</strong></div>
+          <div class="card kpi warn"><span>Stock bajo / mínimo</span><strong id="kpi-low">0</strong></div>
+        </div>
+        <div class="card">
+          <h2>Últimos movimientos</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Fecha</th><th>SKU</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Usuario</th></tr></thead>
+            <tbody id="dash-movements"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="tab-products" class="panel hidden">
+        <div class="card">
+          <h2>Registrar producto</h2>
+          <form id="product-form" class="grid-form">
+            <label>SKU<input name="sku" required maxlength="30" style="text-transform:uppercase"></label>
+            <label>Nombre<input name="name" required maxlength="80"></label>
+            <label>Categoría<input name="category" required maxlength="40"></label>
+            <label>Imagen (URL, opcional)<input name="image_url" type="url" placeholder="https://…"></label>
+            <label>Stock inicial<input name="stock" type="number" min="0" step="1" value="0" required></label>
+            <label>Stock mínimo<input name="min_stock" type="number" min="0" step="1" value="0" required></label>
+            <label>Precio (Bs)<input name="price" type="number" min="0" step="0.01" value="0" required></label>
+            <label class="wide">Descripción breve (se muestra en la tienda)<textarea name="description" rows="2" maxlength="500"></textarea></label>
+            <label class="check"><input type="checkbox" name="visible" checked> Visible en la tienda</label>
+            <button class="btn primary" type="submit">Guardar producto</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="row-between">
+            <h2>Catálogo</h2>
+            <input id="search" class="search" type="search" placeholder="Buscar por SKU, nombre o categoría…">
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th></th><th>SKU</th><th>Nombre</th><th>Categoría</th><th>Stock</th><th>Mínimo</th><th>Precio</th><th>Estado</th><th>Tienda</th><th>Acciones</th></tr></thead>
+            <tbody id="products-body"></tbody>
+          </table></div>
+        </div>
+      </section>
+
+      <section id="tab-movements" class="panel hidden">
+        <div class="card">
+          <h2>Registrar movimiento</h2>
+          <form id="movement-form" class="grid-form">
+            <label>Producto<select name="product_id" id="mv-product" required></select></label>
+            <label>Tipo<select name="type"><option>ENTRADA</option><option>SALIDA</option></select></label>
+            <label>Cantidad<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+            <label>Nota (opcional)<input name="note" maxlength="200"></label>
+            <button class="btn primary" type="submit">Registrar</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Historial</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Fecha</th><th>SKU</th><th>Producto</th><th>Tipo</th><th>Cant.</th><th>Nota</th><th>Usuario</th></tr></thead>
+            <tbody id="history-body"></tbody>
+          </table></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="edit-dialog" class="dlg">
+    <form id="edit-form" class="grid-form">
+      <h2 class="wide">Editar producto <span id="edit-sku" class="muted"></span></h2>
+      <input type="hidden" name="pid">
+      <label>Nombre<input name="name" required maxlength="80"></label>
+      <label>Categoría<input name="category" required maxlength="40"></label>
+      <label>Stock mínimo<input name="min_stock" type="number" min="0" step="1" required></label>
+      <label>Precio (Bs)<input name="price" type="number" min="0" step="0.01" required></label>
+      <label class="wide">Imagen (URL)<input name="image_url" type="url" placeholder="https://…"></label>
+      <label class="wide">Descripción<textarea name="description" rows="3" maxlength="500"></textarea></label>
+      <label class="check wide"><input type="checkbox" name="visible"> Visible en la tienda</label>
+      <p class="muted wide" style="margin:0;font-size:.85rem">El stock se modifica desde la pestaña Movimientos (entradas y salidas).</p>
+      <p id="edit-error" class="msg error wide hidden"></p>
+      <div class="wide actions"><button type="button" class="btn" id="edit-cancel">Cancelar</button><button class="btn primary" type="submit">Guardar cambios</button></div>
+    </form>
+  </dialog>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

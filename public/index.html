@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu Amigo · Tienda de electrónicos</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#inicio" id="logo">Tu Amigo</a>
+    <nav><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#tienda">Tienda</a></nav>
+    <a class="btn ghost" href="/admin.html">Administrar</a>
+  </header>
+
+  <section id="inicio" class="hero">
+    <div class="hero-in">
+      <h1 id="hero-title">Tu Amigo</h1>
+      <p id="hero-slogan"></p>
+      <div class="cta">
+        <a class="btn solid" href="#catalogo">Ver catálogo</a>
+        <a class="btn outline" id="hero-wa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Destacados</h2>
+    <p class="sub">Los últimos productos que llegaron a la tienda.</p>
+    <div id="featured" class="grid"></div>
+  </section>
+
+  <section id="catalogo" class="wrap">
+    <h2>Catálogo</h2>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Buscar producto o categoría…">
+      <div id="chips" class="chips"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="sub hidden">No encontramos productos con esa búsqueda.</p>
+  </section>
+
+  <section id="tienda" class="band">
+    <div class="wrap">
+      <h2>Sobre la tienda</h2>
+      <p id="about" class="sub"></p>
+      <div class="info">
+        <div class="icard"><h3>Ubicación</h3><p id="address"></p><a id="map" class="link hidden" target="_blank" rel="noopener">Cómo llegar →</a></div>
+        <div class="icard"><h3>Horarios</h3><p id="hours"></p></div>
+        <div class="icard"><h3>Contacto</h3><p id="contact"></p></div>
+      </div>
+      <h3 class="soc-title">Síguenos en redes</h3>
+      <div id="social" class="social"></div>
+    </div>
+  </section>
+
+  <footer><span id="foot"></span></footer>
+  <dialog id="pmodal" class="modal"><button class="x" id="pclose" aria-label="Cerrar">×</button><div id="pmodal-body"></div></dialog>
+  <script src="shared.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
